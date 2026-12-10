@@ -92,6 +92,8 @@ Built an end-to-end machine learning solution for predicting loan defaults using
 **Model Pipeline:** [Hugging Face Hub](https://huggingface.co/JensBender/loan-default-prediction-pipeline)  
 **Web App:** [Hugging Face Spaces](https://huggingface.co/spaces/JensBender/loan-default-prediction-app)
 
+<br>
+
 🛠️ **Built With**  
 [![Python][Python-badge]][Python-url]
 [![Pandas][Pandas-badge]][Pandas-url]
@@ -101,8 +103,8 @@ Built an end-to-end machine learning solution for predicting loan defaults using
 [![FastAPI][FastAPI-badge]][FastAPI-url]
 [![Pydantic][Pydantic-badge]][Pydantic-url]
 [![Gradio][Gradio-badge]][Gradio-url]
-[![Docker][Docker-badge]][Docker-url]<br>
-[![pytest][pytest-badge]][pytest-url]
+[![Docker][Docker-badge]][Docker-url]
+[![pytest][pytest-badge]][pytest-url]<br>
 [![Selenium][Selenium-badge]][Selenium-url]
 [![Hugging Face][HuggingFace-badge]][HuggingFace-url]
 [![GitHub Actions][GitHubActions-badge]][GitHubActions-url]
