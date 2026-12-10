@@ -101,13 +101,11 @@ Built an end-to-end machine learning solution for predicting loan defaults using
 [![FastAPI][FastAPI-badge]][FastAPI-url]
 [![Pydantic][Pydantic-badge]][Pydantic-url]
 [![Gradio][Gradio-badge]][Gradio-url]
-[![Docker][Docker-badge]][Docker-url]
+[![Docker][Docker-badge]][Docker-url]<br>
 [![pytest][pytest-badge]][pytest-url]
-[![Selenium][Selenium-badge]][Selenium-url]<br>
+[![Selenium][Selenium-badge]][Selenium-url]
 [![Hugging Face][HuggingFace-badge]][HuggingFace-url]
 [![GitHub Actions][GitHubActions-badge]][GitHubActions-url]
-[![VS Code][VSCode-badge]][VSCode-url]
-[![Jupyter Notebook][JupyterNotebook-badge]][JupyterNotebook-url]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -723,7 +721,3 @@ Training Data
 [HuggingFace-url]: https://huggingface.co/
 [GitHubActions-badge]: https://img.shields.io/badge/github%20actions-%236E5494.svg?style=for-the-badge&logo=githubactions&logoColor=white
 [GitHubActions-url]: https://github.com/features/actions
-[VSCode-badge]: https://img.shields.io/badge/VS%20Code-0078D4?style=for-the-badge&logo=visualstudiocode&logoColor=white
-[VSCode-url]: https://code.visualstudio.com/
-[JupyterNotebook-badge]: https://img.shields.io/badge/Jupyter-F37626.svg?style=for-the-badge&logo=Jupyter&logoColor=white
-[JupyterNotebook-url]: https://jupyter.org/
