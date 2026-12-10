@@ -14,9 +14,6 @@ Engineered an end-to-end machine learning application for loan default predictio
 <ol>
   <li>
     <a href="#-summary">Summary</a>
-    <ul>
-      <li><a href="#️-built-with">Built With</a></li>
-    </ul>
   </li>
   <li>
     <a href="#-motivation">Motivation</a>
@@ -95,22 +92,22 @@ Built an end-to-end machine learning solution for predicting loan defaults using
 **Model Pipeline:** [Hugging Face Hub](https://huggingface.co/JensBender/loan-default-prediction-pipeline)  
 **Web App:** [Hugging Face Spaces](https://huggingface.co/spaces/JensBender/loan-default-prediction-app)
 
-### 🛠️ Built With
-- [![Python][Python-badge]][Python-url]
-- [![Pandas][Pandas-badge]][Pandas-url]
-- [![Matplotlib][Matplotlib-badge]][Matplotlib-url] 
-- [![Seaborn][Seaborn-badge]][Seaborn-url]
-- [![scikit-learn][scikit-learn-badge]][scikit-learn-url]
-- [![FastAPI][FastAPI-badge]][FastAPI-url]
-- [![Pydantic][Pydantic-badge]][Pydantic-url]
-- [![Gradio][Gradio-badge]][Gradio-url]
-- [![Docker][Docker-badge]][Docker-url]
-- [![pytest][pytest-badge]][pytest-url]
-- [![Selenium][Selenium-badge]][Selenium-url]
-- [![Hugging Face][HuggingFace-badge]][HuggingFace-url]
-- [![GitHub Actions][GitHubActions-badge]][GitHubActions-url]
-- [![VS Code][VSCode-badge]][VSCode-url]
-- [![Jupyter Notebook][JupyterNotebook-badge]][JupyterNotebook-url]
+🛠️ **Built With**  
+[![Python][Python-badge]][Python-url]
+[![Pandas][Pandas-badge]][Pandas-url]
+[![Matplotlib][Matplotlib-badge]][Matplotlib-url]
+[![Seaborn][Seaborn-badge]][Seaborn-url]
+[![scikit-learn][scikit-learn-badge]][scikit-learn-url]<br>
+[![FastAPI][FastAPI-badge]][FastAPI-url]
+[![Pydantic][Pydantic-badge]][Pydantic-url]
+[![Gradio][Gradio-badge]][Gradio-url]
+[![Docker][Docker-badge]][Docker-url]
+[![pytest][pytest-badge]][pytest-url]
+[![Selenium][Selenium-badge]][Selenium-url]<br>
+[![Hugging Face][HuggingFace-badge]][HuggingFace-url]
+[![GitHub Actions][GitHubActions-badge]][GitHubActions-url]
+[![VS Code][VSCode-badge]][VSCode-url]
+[![Jupyter Notebook][JupyterNotebook-badge]][JupyterNotebook-url]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
