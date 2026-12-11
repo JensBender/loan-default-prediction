@@ -115,7 +115,7 @@ Built an end-to-end machine learning solution that predicts loan defaults from c
 <!-- MOTIVATION -->
 ## 💡 Motivation
 **Problem**  
-Predicting loan defaults is a challenging task due to the multitude of influencing factors such as customers' demographic, financial, location, and behavioral attributes. Traditional default prediction models often oversimplify complex relationships between customer features and default risk. Machine learning offers enhanced predictive capability by capturing non-linear patterns and intricate dependencies in loan application data, enabling more accurate predictions of loan default risk.
+A lender can make two kinds of mistakes: approving an applicant who later defaults, or rejecting one who would have repaid. The first loses part of the loan amount; the second loses a customer and denies credit to someone who would have repaid it. Since a default usually costs more, a prediction model should catch most defaulters while keeping the number of applicants wrongly flagged as risky low. To be usable, the model also has to work outside a notebook: each new application must go through the same preprocessing as the training data, and the predictions must reach the people who assess applications.
 
 **Objectives**  
 - Develop a machine learning model to predict loan defaults using customer data from loan applications.
@@ -125,15 +125,10 @@ Predicting loan defaults is a challenging task due to the multitude of influenci
   - Success criteria: Minimum class-1 recall of 0.75 and class-1 precision of 0.50 on the test data.
 - Identify key factors influencing loan default risk through feature importance analysis.
 - Deploy the model and preprocessing pipeline as a Dockerized app with FastAPI backend and Gradio frontend.
-- Implement robust testing (unit, integration, and end-to-end) for the machine learning pipeline, backend, and frontend.
+- Implement unit, integration, and end-to-end tests for the machine learning pipeline, backend, and frontend.
 
-**Value Proposition**  
-This project provides a blueprint for how a financial institution can leverage machine learning to build a support tool for credit risk assessment, leading to better and faster lending decisions.
-
-**Potential Impact**  
-- Reduced Financial Loss: Aims to decrease the loan default rate, preventing losses from defaulted loans.
-- Increased Efficiency: Streamlines risk assessment to cut loan processing time.
-- Actionable Insights: Identifies key risk drivers through feature importance analysis, making the decision process more data-driven.
+**Potential Use**  
+A lender could use such a model to flag high-risk applications for closer review by a credit analyst. The feature importances show which applicant attributes drive the predictions.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -249,7 +244,7 @@ Performed random search with 5-fold cross-validation using `sklearn` `Randomized
 ![Precision-Recall Curves: Hyperparameter-Tuned Models](images/precision_recall_curves_tuned.png)
 
 **Threshold Optimization**  
-Optimized decision thresholds of all tuned models to balance recall and precision based on business needs. For loan defaults, recall is often prioritized because missing a defaulter (a false negative) is costly. Determined the optimal thresholds by maximizing the F1-score while ensuring recall ≥ 0.80 and precision ≥ 0.40. The plot below shows threshold optimization for Random Forest. For all model plots, see [Appendix: Model Threshold Optimization](#model-threshold-optimization).
+Optimized decision thresholds of all tuned models to balance recall and precision, giving recall more weight. For loan defaults, recall is often prioritized because missing a defaulter (a false negative) is costly. Determined the optimal thresholds by maximizing the F1-score while ensuring recall ≥ 0.80 and precision ≥ 0.40. The plot below shows threshold optimization for Random Forest. For all model plots, see [Appendix: Model Threshold Optimization](#model-threshold-optimization).
 ![Tuned Random Forest: Class-1 Metrics by Threshold](images/rf_metrics_by_threshold_tuned.png)
 
 Compared performance of hyperparameter-tuned models with optimized decision thresholds on the validation data. Random Forest and XGBoost demonstrated the highest F1-score (0.64) while meeting minimum recall (0.80) and exceeding precision (0.54 vs. min. 0.40).
@@ -267,10 +262,9 @@ Diagnosed overfitting of optimized threshold models by comparing training and va
 
 ### 🏆 Final Model
 **Model Selection**  
-Random Forest with optimized threshold of 0.29 was selected for its good performance, low overfitting, and interpretability.
+Random Forest with optimized threshold of 0.29 was selected for its performance and low overfitting.
 - Performance: Highest AUC-PR (0.62) and F1-score (0.64, tied with XGBoost), meeting minimum recall and precision.
 - Overfitting: Lowest AUC-PR difference between training and validation (0.06).  
-- Interpretability: Higher degree of interpretability than XGBoost, crucial for transparency and regulatory compliance in finance.  
 - Hyperparameters:
   - `n_estimators=225`
   - `max_depth=26`
@@ -299,11 +293,11 @@ Evaluated model performance on the test data using a classification report and a
 <img src="images/rf_confusion_matrix_test.png" alt="Final Random Forest: Confusion Matrix (Test)" width="500">
 
 **Feature Importance**  
-The most influential features were income, age, and state default rate, indicating that financial stability and regional risk factors heavily influence loan defaults. Other factors like experience and current job years also contributed moderately, while demographic factors like car ownership and marital status had minimal impact.
+The most important features were income, age, and state default rate, followed by experience and current job years. Car ownership and marital status contributed little.
 ![Final Random Forest: Feature Importance](images/rf_feature_importance_final.png)
 
 **Model Prediction Examples**  
-The table below illustrates model performance on test data by highlighting best examples (correct, high confidence), worst examples (incorrect, high confidence), and typical examples (average confidence). The model demonstrated reliable predictions on typical cases but displayed problematic overconfidence on misclassified edge cases.
+The table below illustrates model performance on test data by highlighting best examples (correct, high confidence), worst examples (incorrect, high confidence), and typical examples (average confidence). The model was correct on the typical examples, but it was also highly confident on the misclassified ones.
 
 | Example | Income    | Age | State Default Rate | Experience | Actual Default | Predicted Default | Confidence | Misclassified |
 | ------- | --------- | --- | ------------------ | ---------- | -------------- | ----------------- | ---------- | ------------- |
@@ -319,7 +313,7 @@ The table below illustrates model performance on test data by highlighting best 
 
 <!-- DEPLOYMENT -->
 ## 🚀 Deployment
-Deployed a user-friendly web application to make the model easily accessible. Used `scikit-learn` to built the end-to-end ML pipeline, including all data preprocessing steps and the final Random Forest model. The ML pipeline was then wrapped into a web app using `FastAPI` backend and `Gradio` frontend, containerized with `Docker`, and hosted on Hugging Face.
+Deployed a user-friendly web application to make the model easily accessible. Used `scikit-learn` to build the end-to-end ML pipeline, including all data preprocessing steps and the final Random Forest model. The ML pipeline was then wrapped into a web app using `FastAPI` backend and `Gradio` frontend, containerized with `Docker`, and hosted on Hugging Face.
 
 **FastAPI Backend**  
 - Served the ML pipeline via a RESTful API built with `FastAPI`, supporting both single and batch requests.  
@@ -331,13 +325,13 @@ Deployed a user-friendly web application to make the model easily accessible. Us
 - Sends submissions to the FastAPI backend, which returns predictions rendered directly in the UI.
 
 **Docker**  
-- Containerized the application combining the `FastAPI` backend and `Gradio` frontend in a single `Docker` container for reliable and portable deployment.  
+- Containerized the application combining the `FastAPI` backend and `Gradio` frontend in a single `Docker` container for portable deployment.  
 - The provided `Dockerfile` defines the Python environment, installs dependencies, and launches both backend and frontend with the `start.sh` shell script.
 
 **Hosting on Hugging Face**
 - Serialized the ML pipeline using `joblib` and uploaded it to [Hugging Face Hub](https://huggingface.co/JensBender/loan-default-prediction-pipeline) for versioning and reuse.
 - Hosted the Dockerized app on [Hugging Face Spaces](https://huggingface.co/spaces/JensBender/loan-default-prediction-app) to offer a live, interactive demo for end users.
-- Utilized GitHub Actions for continuous deployment by syncing application-related files from the GitHub repository with the Hugging Face Spaces repository.
+- Automated deployment with a GitHub Actions workflow that pushes the app files to the Hugging Face Spaces repository whenever a push to `main` changes them.
 
 ![Web App](images/web_app.png)
 
@@ -346,7 +340,7 @@ Deployed a user-friendly web application to make the model easily accessible. Us
 
 <!-- TESTING -->
 ## 🕵 Testing
-Developed comprehensive unit, integration, and end-to-end tests using `pytest`.
+Implemented unit, integration, and end-to-end tests with `pytest`.
 - **Unit Tests** (`tests/unit/`): Validate individual components in isolation.
   - Custom Transformers: Tested each transformer in `src/custom_transformers.py` to ensure correct data transformation, scikit-learn compatibility, and proper error handling for invalid inputs.
   - Pydantic Schemas: Validated the data models in `backend/schemas.py` to confirm that type constraints, enums, value ranges, and custom validators for API requests and responses work as expected.
@@ -355,8 +349,8 @@ Developed comprehensive unit, integration, and end-to-end tests using `pytest`.
   - ML Pipeline: Tested the interactions between custom transformers within pipeline segments (e.g., feature engineering, missing value handling) and the complete data preprocessing and model pipeline defined in `src/pipeline.py`.
   - FastAPI Backend: Verified the `/predict` endpoint behavior with single and batch predictions, including input validation, error handling (e.g., HTTP 422, 500), and expected responses for various inputs.
   - Frontend-Backend Integration: Tested the communication between the Gradio frontend and the FastAPI backend to ensure data is sent and received correctly.
-- **End-to-End (E2E) Tests** (`tests/e2e/`): Simulate real user journeys.
-  - Utilized `Selenium` to automate browser interactions with the Gradio UI, including filling out the loan application form and submitting it.
+- **End-to-End (E2E) Tests** (`tests/e2e/`): Simulate user journeys in the browser.
+  - Used `Selenium` to automate browser interactions with the Gradio UI, including filling out the loan application form and submitting it.
   - Tested both "happy path" scenarios with valid inputs and error scenarios with invalid or missing inputs to ensure the UI displays the correct predictions or error messages.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -410,7 +404,7 @@ To run the web app on your local machine:
 4. Access the app: Open [http://127.0.0.1:7860](http://127.0.0.1:7860) in your browser.
 
 **Run with Docker**  
-Alternatively, you can run the web app in a Docker container to match the production environment exactly.
+Alternatively, you can run the web app in a Docker container to match the Hugging Face Spaces environment.
 1. Build the Docker image:
    ```bash
    docker build -t loan-default-prediction-app .
@@ -609,7 +603,7 @@ Summary of license terms for all project components:
 This project was made possible with the help of the following resources:
 - **Dataset**: The model is trained on the "Loan Prediction Based on Customer Behavior" dataset by Subham Jain, available on [Kaggle](https://www.kaggle.com/datasets/subhamjain/loan-prediction-based-on-customer-behavior).
 - **Header image**: Generated using the FLUX.1 [dev] image generator via [Hugging Face](https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev) by [Black Forest Labs](https://blackforestlabs.ai/).
-- **Geolocation logging in web app**: The FastAPI backend uses the GeoLite2 Country database by [MaxMind](https://www.maxmind.com) to log country-level geolocation for model monitoring.
+- **Geolocation logging in web app**: The FastAPI backend uses the GeoLite2 Country database by [MaxMind](https://www.maxmind.com) to log the client's country with each prediction request.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
